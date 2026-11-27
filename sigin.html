@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro e Inicio de Sesión</title>
+  <link href="./style/style2.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="caja">
+
+    <img src="./assets/logo_armenia.png" alt="logo" srcset="">
+
+    <br><br><h2>Registrarme</h2>
+    <form id="formRegistro">
+      <label for="regUsuario">Usuario</label>
+      <input type="text" id="regUsuario" placeholder="Ej. ana" required>
+
+      <label for="regPassword">Contraseña</label>
+      <input type="password" id="regPassword" placeholder="Crea una contraseña" required>
+
+      <button type="submit">Registrarme</button>
+    </form>
+
+    <hr>
+
+    
+    <h2>Iniciar sesión</h2>
+    <form id="formLogin">
+      <label for="loginUsuario">Usuario</label>
+      <input type="text" id="loginUsuario" placeholder="Tu usuario" required>
+
+      <label for="loginPassword">Contraseña</label>
+      <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <p id="mensaje" class="mensaje"></p>
+  </div>
+
+  <script>
+    const mensaje = document.getElementById('mensaje');
+
+    
+    document.getElementById('formRegistro').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const usuario = document.getElementById('regUsuario').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      // Obtenemos los usuarios ya guardados o creamos un objeto vacío
+      const usuarios = JSON.parse(localStorage.getItem('usuariosRegistrados')) || {};
+
+      // Guardamos la contraseña asociada al nombre de usuario
+      usuarios[usuario] = password;
+      localStorage.setItem('usuariosRegistrados', JSON.stringify(usuarios));
+
+      mensaje.style.color = '#166534';
+      mensaje.textContent = `Usuario "${usuario}" registrado. Ahora puedes iniciar sesión.`;
+      this.reset();
+    });
+
+   
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const usuario = document.getElementById('loginUsuario').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      const usuarios = JSON.parse(localStorage.getItem('usuariosRegistrados')) || {};
+
+      if (usuarios[usuario] && usuarios[usuario] === password) {
+        mensaje.style.color = '#166534';
+        mensaje.textContent = `¡Bienvenido, ${usuario}! Inicio de sesión correcto.`;
+
+        // Si quieres redirigir a tu página principal y mostrar el nombre:
+        localStorage.setItem('usuarioActivo', usuario);
+         window.location.href = 'pagina-principal.html';
+      } else {
+        mensaje.style.color = '#dc2626';
+        mensaje.textContent = 'Usuario o contraseña incorrectos.';
+      }
+    });
+  </script>
+
+</body>
+</html>
